@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель — Макеевкокс</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .admin-section { padding: 100px 0 60px; }
+        .admin-header { background: var(--primary); color: #fff; padding: 20px 0; margin-bottom: 40px; }
+        .admin-grid { display: grid; grid-template-columns: 250px 1fr; gap: 30px; }
+        .admin-sidebar { background: var(--bg-card); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); height: fit-content; }
+        .admin-sidebar h3 { font-size: 18px; margin-bottom: 20px; color: var(--primary); }
+        .admin-nav-item { display: block; padding: 12px 16px; color: var(--text); border-radius: var(--radius-sm); margin-bottom: 8px; cursor: pointer; transition: var(--transition); }
+        .admin-nav-item:hover, .admin-nav-item.active { background: rgba(245, 158, 11, 0.1); color: var(--accent-hover); }
+        .admin-content { background: var(--bg-card); border-radius: var(--radius); padding: 30px; box-shadow: var(--shadow); }
+        .admin-panel { display: none; }
+        .admin-panel.active { display: block; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 8px; color: var(--primary); }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 15px; font-family: inherit; }
+        .form-group textarea { min-height: 100px; resize: vertical; }
+        .data-list { margin-top: 20px; }
+        .data-item { display: flex; justify-content: space-between; align-items: center; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 12px; }
+        .data-item-content { flex: 1; }
+        .data-item-title { font-weight: 600; color: var(--primary); }
+        .data-item-desc { font-size: 14px; color: var(--text-light); margin-top: 4px; }
+        .data-item-actions { display: flex; gap: 8px; }
+        .btn-sm { padding: 8px 16px; font-size: 13px; }
+        .btn-danger { background: #ef4444; color: #fff; }
+        .btn-danger:hover { background: #dc2626; }
+        .add-form { background: var(--bg-gray); padding: 20px; border-radius: var(--radius); margin-top: 20px; }
+        .add-form h4 { margin-bottom: 16px; color: var(--primary); }
+        .cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .cert-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; text-align: center; }
+        .cert-icon { font-size: 40px; margin-bottom: 12px; }
+        .cert-name { font-weight: 600; color: var(--primary); margin-bottom: 8px; }
+        .cert-desc { font-size: 13px; color: var(--text-light); margin-bottom: 12px; }
+        .cert-download { color: var(--accent); font-size: 13px; }
+        @media (max-width: 768px) { .admin-grid { grid-template-columns: 1fr; } .cert-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header class="header" id="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">МК</div>
+                <div>
+                    <div class="logo-text">МАКЕЕВКОКС</div>
+                    <div class="logo-sub">Админ-панель</div>
+                </div>
+            </a>
+            <nav class="nav" id="nav">
+                <a href="index.html" class="nav-link">На сайт</a>
+                <a href="admin.html" class="nav-link active">Админка</a>
+            </nav>
+            <button class="menu-toggle" id="menuToggle" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <section class="admin-section">
+        <div class="container">
+            <div class="admin-grid">
+                <div class="admin-sidebar">
+                    <h3>Разделы</h3>
+                    <div class="admin-nav-item active" data-panel="about">О предприятии</div>
+                    <div class="admin-nav-item" data-panel="stats">Показатели</div>
+                    <div class="admin-nav-item" data-panel="products">Продукция</div>
+                    <div class="admin-nav-item" data-panel="history">История</div>
+                    <div class="admin-nav-item" data-panel="vacancies">Вакансии</div>
+                    <div class="admin-nav-item" data-panel="contacts">Контакты</div>
+                    <div class="admin-nav-item" data-panel="certificates">Сертификаты</div>
+                    <hr style="margin: 20px 0; border: none; border-top: 1px solid var(--border);">
+                    <div class="admin-nav-item" data-panel="orders">Заявки</div>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="resetData()">Сбросить данные</button>
+                </div>
+                <div class="admin-content">
+                    <!-- Панель: О предприятии -->
+                    <div class="admin-panel active" id="panel-about">
+                        <h2>Редактирование: О предприятии</h2>
+                        <div class="form-group">
+                            <label>Описание</label>
+                            <textarea id="edit-about" rows="6"></textarea>
+                        </div>
+                        <button class="btn btn-primary" onclick="saveAbout()">Сохранить</button>
+                    </div>
+
+                    <!-- Панель: Показатели -->
+                    <div class="admin-panel" id="panel-stats">
+                        <h2>Редактирование: Показатели</h2>
+                        <div id="stats-edit"></div>
+                    </div>
+
+                    <!-- Панель: Продукция -->
+                    <div class="admin-panel" id="panel-products">
+                        <h2>Редактирование: Продукция</h2>
+                        <div class="data-list" id="products-list"></div>
+                        <div class="add-form">
+                            <h4>Добавить продукт</h4>
+                            <div class="form-group">
+                                <input type="text" id="new-product-name" placeholder="Название">
+                            </div>
+                            <div class="form-group">
+                                <textarea id="new-product-desc" placeholder="Описание"></textarea>
+                            </div>
+                            <button class="btn btn-primary" onclick="addProduct()">Добавить</button>
+                        </div>
+                    </div>
+
+                    <!-- Панель: История -->
+                    <div class="admin-panel" id="panel-history">
+                        <h2>Редактирование: История</h2>
+                        <div class="data-list" id="history-list"></div>
+                        <div class="add-form">
+                            <h4>Добавить событие</h4>
+                            <div class="form-group">
+                                <input type="text" id="new-history-year" placeholder="Год">
+                            </div>
+                            <div class="form-group">
+                                <input type="text" id="new-history-title" placeholder="Заголовок">
+                            </div>
+                            <div class="form-group">
+                                <textarea id="new-history-desc" placeholder="Описание"></textarea>
+                            </div>
+                            <button class="btn btn-primary" onclick="addHistory()">Добавить</button>
+                        </div>
+                    </div>
+
+                    <!-- Панель: Вакансии -->
+                    <div class="admin-panel" id="panel-vacancies">
+                        <h2>Редактирование: Вакансии</h2>
+                        <div class="data-list" id="vacancies-list"></div>
+                        <div class="add-form">
+                            <h4>Добавить вакансию</h4>
+                            <div class="form-group">
+                                <input type="text" id="new-vacancy-title" placeholder="Должность">
+                            </div>
+                            <div class="form-group">
+                                <input type="text" id="new-vacancy-salary" placeholder="Зарплата">
+                            </div>
+                            <div class="form-group">
+                                <textarea id="new-vacancy-desc" placeholder="Описание"></textarea>
+                            </div>
+                            <button class="btn btn-primary" onclick="addVacancy()">Добавить</button>
+                        </div>
+                    </div>
+
+                    <!-- Панель: Контакты -->
+                    <div class="admin-panel" id="panel-contacts">
+                        <h2>Редактирование: Контакты</h2>
+                        <div class="form-group">
+                            <label>Адрес</label>
+                            <input type="text" id="edit-address">
+                        </div>
+                        <div class="form-group">
+                            <label>Телефон</label>
+                            <input type="text" id="edit-phone">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="text" id="edit-email">
+                        </div>
+                        <button class="btn btn-primary" onclick="saveContacts()">Сохранить</button>
+                    </div>
+
+                    <!-- Панель: Сертификаты -->
+                    <div class="admin-panel" id="panel-certificates">
+                        <h2>Управление: Сертификаты</h2>
+                        <div class="cert-grid" id="cert-grid"></div>
+                        <div class="add-form">
+                            <h4>Добавить сертификат</h4>
+                            <div class="form-group">
+                                <input type="text" id="new-cert-name" placeholder="Название">
+                            </div>
+                            <div class="form-group">
+                                <input type="text" id="new-cert-desc" placeholder="Описание">
+                            </div>
+                            <button class="btn btn-primary" onclick="addCert()">Добавить</button>
+                        </div>
+                    </div>
+
+                    <!-- Панель: Заявки -->
+                    <div class="admin-panel" id="panel-orders">
+                        <h2>Заявки на продукцию</h2>
+                        <div id="orders-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="app.js"></script>
+    <script>
+        const CERTIFICATES = [
+            { name: "ISO 9001:2015", desc: "Система менеджмента качества", icon: "📜" },
+            { name: "ГОСТ Р ИСО 14001", desc: "Экологический менеджмент", icon: "🌿" },
+            { name: "ГОСТ 54247-2010", desc: "Кокс металлургический", icon: "🏭" },
+            { name: "ISO 45001", desc: "Охрана труда", icon: "👷" },
+            { name: "Сертификат соответствия", desc: "Продукция", icon: "✓" },
+            { name: "Экологический сертификат", desc: "Экологическая безопасность", icon: "🌍" }
+        ];
+
+        function getData() {
+            return JSON.parse(localStorage.getItem('makeevkoks_data') || '{}');
+        }
+
+        function saveData(data) {
+            localStorage.setItem('makeevkoks_data', JSON.stringify(data));
+        }
+
+        function initAdminNav() {
+            document.querySelectorAll('.admin-nav-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    document.querySelectorAll('.admin-nav-item').forEach(i => i.classList.remove('active'));
+                    document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+                    this.classList.add('active');
+                    document.getElementById('panel-' + this.dataset.panel).classList.add('active');
+                });
+            });
+        }
+
+        function loadAbout() {
+            const data = getData();
+            document.getElementById('edit-about').value = data.about || '';
+        }
+
+        function saveAbout() {
+            const data = getData();
+            data.about = document.getElementById('edit-about').value;
+            saveData(data);
+            alert('Сохранено!');
+        }
+
+        function loadStats() {
+            const data = getData();
+            const container = document.getElementById('stats-edit');
+            container.innerHTML = data.stats.map((stat, i) => `
+                <div class="form-group">
+                    <label>${stat.label}</label>
+                    <input type="text" value="${stat.value}" onchange="updateStat(${i}, this.value)">
+                </div>
+            `).join('');
+        }
+
+        function updateStat(index, value) {
+            const data = getData();
+            data.stats[index].value = value;
+            saveData(data);
+        }
+
+        function loadProducts() {
+            const data = getData();
+            document.getElementById('products-list').innerHTML = data.products.map((p, i) => `
+                <div class="data-item">
+                    <div class="data-item-content">
+                        <div class="data-item-title">${p.name}</div>
+                        <div class="data-item-desc">${p.desc}</div>
+                    </div>
+                    <div class="data-item-actions">
+                        <button class="btn btn-danger btn-sm" onclick="deleteProduct(${i})">Удалить</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addProduct() {
+            const name = document.getElementById('new-product-name').value;
+            const desc = document.getElementById('new-product-desc').value;
+            if (!name) return alert('Введите название');
+            const data = getData();
+            data.products.push({ name, desc, specs: [] });
+            saveData(data);
+            loadProducts();
+            document.getElementById('new-product-name').value = '';
+            document.getElementById('new-product-desc').value = '';
+        }
+
+        function deleteProduct(index) {
+            if (!confirm('Удалить?')) return;
+            const data = getData();
+            data.products.splice(index, 1);
+            saveData(data);
+            loadProducts();
+        }
+
+        function loadHistory() {
+            const data = getData();
+            document.getElementById('history-list').innerHTML = data.history.map((h, i) => `
+                <div class="data-item">
+                    <div class="data-item-content">
+                        <div class="data-item-title">${h.year} — ${h.title}</div>
+                        <div class="data-item-desc">${h.desc}</div>
+                    </div>
+                    <div class="data-item-actions">
+                        <button class="btn btn-danger btn-sm" onclick="deleteHistory(${i})">Удалить</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addHistory() {
+            const year = document.getElementById('new-history-year').value;
+            const title = document.getElementById('new-history-title').value;
+            const desc = document.getElementById('new-history-desc').value;
+            if (!year || !title) return alert('Заполните поля');
+            const data = getData();
+            data.history.push({ year, title, desc });
+            saveData(data);
+            loadHistory();
+        }
+
+        function deleteHistory(index) {
+            if (!confirm('Удалить?')) return;
+            const data = getData();
+            data.history.splice(index, 1);
+            saveData(data);
+            loadHistory();
+        }
+
+        function loadVacancies() {
+            const data = getData();
+            document.getElementById('vacancies-list').innerHTML = data.vacancies.map((v, i) => `
+                <div class="data-item">
+                    <div class="data-item-content">
+                        <div class="data-item-title">${v.title} — ${v.salary}</div>
+                        <div class="data-item-desc">${v.desc}</div>
+                    </div>
+                    <div class="data-item-actions">
+                        <button class="btn btn-danger btn-sm" onclick="deleteVacancy(${i})">Удалить</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addVacancy() {
+            const title = document.getElementById('new-vacancy-title').value;
+            const salary = document.getElementById('new-vacancy-salary').value;
+            const desc = document.getElementById('new-vacancy-desc').value;
+            if (!title) return alert('Введите должность');
+            const data = getData();
+            data.vacancies.push({ title, salary, desc, location: 'г. Макеевка', type: 'Полная занятость' });
+            saveData(data);
+            loadVacancies();
+        }
+
+        function deleteVacancy(index) {
+            if (!confirm('Удалить?')) return;
+            const data = getData();
+            data.vacancies.splice(index, 1);
+            saveData(data);
+            loadVacancies();
+        }
+
+        function loadContacts() {
+            const data = getData();
+            document.getElementById('edit-address').value = data.contacts?.address || '';
+            document.getElementById('edit-phone').value = data.contacts?.phone || '';
+            document.getElementById('edit-email').value = data.contacts?.email || '';
+        }
+
+        function saveContacts() {
+            const data = getData();
+            data.contacts = {
+                address: document.getElementById('edit-address').value,
+                phone: document.getElementById('edit-phone').value,
+                email: document.getElementById('edit-email').value
+            };
+            saveData(data);
+            alert('Сохранено!');
+        }
+
+        function loadCerts() {
+            const container = document.getElementById('cert-grid');
+            container.innerHTML = CERTIFICATES.map(c => `
+                <div class="cert-card">
+                    <div class="cert-icon">${c.icon}</div>
+                    <div class="cert-name">${c.name}</div>
+                    <div class="cert-desc">${c.desc}</div>
+                    <div class="cert-download">📥 Скачать</div>
+                </div>
+            `).join('');
+        }
+
+        function addCert() {
+            alert('Сертификаты загружаются из системы. Добавление недоступно.');
+        }
+
+        function loadOrders() {
+            const orders = JSON.parse(localStorage.getItem('makeevkoks_orders') || '[]');
+            const container = document.getElementById('orders-list');
+            if (orders.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-light);">Заявок пока нет</p>';
+                return;
+            }
+            container.innerHTML = orders.map((o, i) => `
+                <div class="data-item">
+                    <div class="data-item-content">
+                        <div class="data-item-title">${o.name} — ${o.product}</div>
+                        <div class="data-item-desc">${o.phone} | ${o.email} | ${o.volume} тонн</div>
+                    </div>
+                    <div class="data-item-actions">
+                        <button class="btn btn-danger btn-sm" onclick="deleteOrder(${i})">Удалить</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteOrder(index) {
+            const orders = JSON.parse(localStorage.getItem('makeevkoks_orders') || '[]');
+            orders.splice(index, 1);
+            localStorage.setItem('makeevkoks_orders', JSON.stringify(orders));
+            loadOrders();
+        }
+
+        function resetData() {
+            if (!confirm('Сбросить все данные?')) return;
+            localStorage.removeItem('makeevkoks_data');
+            localStorage.removeItem('makeevkoks_orders');
+            location.reload();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initAdminNav();
+            loadAbout();
+            loadStats();
+            loadProducts();
+            loadHistory();
+            loadVacancies();
+            loadContacts();
+            loadCerts();
+            loadOrders();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заявка на продукцию — Макеевкокс</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .order-section { padding: 100px 0 60px; }
+        .order-container { max-width: 700px; margin: 0 auto; }
+        .order-card { background: var(--bg-card); border-radius: var(--radius-lg); padding: 40px; box-shadow: var(--shadow-lg); }
+        .order-title { font-size: 28px; font-weight: 700; color: var(--primary); margin-bottom: 8px; text-align: center; }
+        .order-subtitle { text-align: center; color: var(--text-light); margin-bottom: 30px; }
+        .order-form { display: grid; gap: 20px; }
+        .order-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .order-label { display: block; font-weight: 600; color: var(--primary); margin-bottom: 8px; font-size: 14px; }
+        .order-input, .order-select, .order-textarea { width: 100%; padding: 14px 18px; border: 2px solid var(--border); border-radius: var(--radius-sm); font-size: 16px; font-family: inherit; transition: var(--transition); background: var(--bg); }
+        .order-input:focus, .order-select:focus, .order-textarea:focus { border-color: var(--accent); outline: none; }
+        .order-textarea { min-height: 120px; resize: vertical; }
+        .calc-info { padding: 20px; background: var(--bg-gray); border-radius: var(--radius); margin-bottom: 20px; }
+        .calc-info-title { font-weight: 700; color: var(--primary); margin-bottom: 12px; }
+        .calc-info-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); }
+        .calc-info-row:last-child { border-bottom: none; font-weight: 600; color: var(--accent-hover); }
+        .order-submit { width: 100%; padding: 18px; font-size: 17px; margin-top: 10px; }
+        .order-success { display: none; text-align: center; padding: 40px; }
+        .order-success-icon { font-size: 60px; margin-bottom: 20px; }
+        .order-success h2 { color: var(--primary); margin-bottom: 12px; }
+        .order-success p { color: var(--text-light); }
+        @media (max-width: 600px) { .order-row { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header class="header" id="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">МК</div>
+                <div>
+                    <div class="logo-text">МАКЕЕВКОКС</div>
+                    <div class="logo-sub">коксохимическое производство</div>
+                </div>
+            </a>
+            <nav class="nav" id="nav">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="about.html" class="nav-link">О заводе</a>
+                <a href="products.html" class="nav-link">Продукция</a>
+                <a href="vacancies.html" class="nav-link">Вакансии</a>
+                <a href="certificates.html" class="nav-link">Сертификаты</a>
+                <a href="calculator.html" class="nav-link">Калькулятор</a>
+                <a href="order.html" class="nav-link active">Заявка</a>
+                <a href="contacts.html" class="nav-link">Контакты</a>
+            </nav>
+            <div class="header-actions">
+                <button class="menu-toggle" id="menuToggle" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="order-section">
+        <div class="container">
+            <div class="order-container">
+                <div class="order-card">
+                    <h1 class="order-title">Оформить заявку</h1>
+                    <p class="order-subtitle">Оставьте заявку на поставку коксохимической продукции</p>
+                    
+                    <div class="calc-info" id="calc-info">
+                        <div class="calc-info-title">Данные калькулятора</div>
+                        <div id="calc-data"></div>
+                    </div>
+
+                    <form class="order-form" id="order-form">
+                        <div class="order-row">
+                            <div>
+                                <label class="order-label">Продукция *</label>
+                                <select class="order-select" id="order-product" required>
+                                    <option value="">Выберите продукт</option>
+                                    <option value="Кокс металлургический">Кокс металлургический</option>
+                                    <option value="Кокс литейный">Кокс литейный</option>
+                                    <option value="Смола каменноугольная">Смола каменноугольная</option>
+                                    <option value="Аммиак">Аммиак</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="order-label">Объём (тонн) *</label>
+                                <input type="number" class="order-input" id="order-volume" required min="1" placeholder="от 1">
+                            </div>
+                        </div>
+
+                        <div class="order-row">
+                            <div>
+                                <label class="order-label">Ваше имя *</label>
+                                <input type="text" class="order-input" id="order-name" required placeholder="Иван Иванов">
+                            </div>
+                            <div>
+                                <label class="order-label">Компания</label>
+                                <input type="text" class="order-input" id="order-company" placeholder="ООО «Ромашка»">
+                            </div>
+                        </div>
+
+                        <div class="order-row">
+                            <div>
+                                <label class="order-label">Телефон *</label>
+                                <input type="tel" class="order-input" id="order-phone" required placeholder="+7 (999) 123-45-67">
+                            </div>
+                            <div>
+                                <label class="order-label">Email *</label>
+                                <input type="email" class="order-input" id="order-email" required placeholder="mail@example.com">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="order-label">Способ доставки</label>
+                            <select class="order-select" id="order-delivery">
+                                <option value="Самовывоз">Самовывоз (EXW)</option>
+                                <option value="Доставка">Доставка до объекта</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="order-label">Адрес доставки (если с доставкой)</label>
+                            <input type="text" class="order-input" id="order-address" placeholder="г. Москва, ул. Примерная, д. 1">
+                        </div>
+
+                        <div>
+                            <label class="order-label">Комментарий</label>
+                            <textarea class="order-textarea" id="order-comment" placeholder="Дополнительная информация к заявке..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary order-submit">Отправить заявку</button>
+                    </form>
+
+                    <div class="order-success" id="order-success">
+                        <div class="order-success-icon">✓</div>
+                        <h2>Заявка отправлена!</h2>
+                        <p>Спасибо! Ваша заявка принята. Наш менеджер свяжется с вами в ближайшее время.</p>
+                        <a href="index.html" class="btn btn-primary" style="margin-top: 20px;">На главную</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon">МК</div>
+                        <div>
+                            <div class="logo-text">МАКЕЕВКОКС</div>
+                        </div>
+                    </a>
+                    <p>Одно из самых эффективных коксохимических предприятий Донбасса.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link">tg</a>
+                        <a href="#" class="social-link">vk</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Навигация</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">О заводе</a></li>
+                        <li><a href="products.html">Продукция</a></li>
+                        <li><a href="calculator.html">Калькулятор</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Контакты</h4>
+                    <ul class="footer-links">
+                        <li>ДНР, г. Макеевка</li>
+                        <li>+7 (949) 123-45-67</li>
+                        <li>makeevkoks@ygmk.ru</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 ООО «Макеевкокс»</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        function loadCalcData() {
+            const calcData = JSON.parse(localStorage.getItem('calc_result') || '{}');
+            const calcInfo = document.getElementById('calc-data');
+            
+            if (calcData.product) {
+                calcInfo.innerHTML = `
+                    <div class="calc-info-row"><span>Продукт:</span><span>${calcData.product}</span></div>
+                    <div class="calc-info-row"><span>Объём:</span><span>${calcData.volume} тонн</span></div>
+                    <div class="calc-info-row"><span>Цена за тонну:</span><span>${calcData.pricePerTon?.toLocaleString() || '—'} ₽</span></div>
+                    <div class="calc-info-row"><span>Доставка:</span><span>${calcData.delivery ? 'Да' : 'Нет'}</span></div>
+                    <div class="calc-info-row"><span>Итого:</span><span>${calcData.total?.toLocaleString() || '—'} ₽</span></div>
+                `;
+                document.getElementById('order-product').value = calcData.product || '';
+                document.getElementById('order-volume').value = calcData.volume || '';
+            } else {
+                document.getElementById('calc-info').style.display = 'none';
+            }
+        }
+
+        document.getElementById('order-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const order = {
+                product: document.getElementById('order-product').value,
+                volume: document.getElementById('order-volume').value,
+                name: document.getElementById('order-name').value,
+                company: document.getElementById('order-company').value,
+                phone: document.getElementById('order-phone').value,
+                email: document.getElementById('order-email').value,
+                delivery: document.getElementById('order-delivery').value,
+                address: document.getElementById('order-address').value,
+                comment: document.getElementById('order-comment').value,
+                date: new Date().toISOString()
+            };
+
+            const orders = JSON.parse(localStorage.getItem('makeevkoks_orders') || '[]');
+            orders.push(order);
+            localStorage.setItem('makeevkoks_orders', JSON.stringify(orders));
+
+            document.getElementById('order-form').style.display = 'none';
+            document.getElementById('order-success').style.display = 'block';
+        });
+
+        loadCalcData();
+    </script>
+</body>
+</html>

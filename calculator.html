@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор — Макеевкокс</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .calc-section { padding: 100px 0 60px; }
+        .calc-container { max-width: 800px; margin: 0 auto; }
+        .calc-card { background: var(--bg-card); border-radius: var(--radius-lg); padding: 40px; box-shadow: var(--shadow-lg); }
+        .calc-title { font-size: 28px; font-weight: 700; color: var(--primary); margin-bottom: 8px; text-align: center; }
+        .calc-subtitle { text-align: center; color: var(--text-light); margin-bottom: 30px; }
+        .calc-form { display: grid; gap: 24px; }
+        .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .calc-label { display: block; font-weight: 600; color: var(--primary); margin-bottom: 8px; font-size: 14px; }
+        .calc-select, .calc-input { width: 100%; padding: 14px 18px; border: 2px solid var(--border); border-radius: var(--radius-sm); font-size: 16px; font-family: inherit; transition: var(--transition); background: var(--bg); }
+        .calc-select:focus, .calc-input:focus { border-color: var(--accent); outline: none; }
+        .calc-result { margin-top: 30px; padding: 30px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); border-radius: var(--radius); color: #fff; text-align: center; }
+        .calc-result-title { font-size: 14px; opacity: 0.8; margin-bottom: 8px; }
+        .calc-result-value { font-size: 42px; font-weight: 800; color: var(--accent); }
+        .calc-result-note { font-size: 13px; opacity: 0.7; margin-top: 8px; }
+        .calc-details { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 30px; padding-top: 30px; border-top: 1px solid var(--border); }
+        .calc-detail-item { text-align: center; }
+        .calc-detail-value { font-size: 20px; font-weight: 700; color: var(--primary); }
+        .calc-detail-label { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+        .calc-btn { width: 100%; padding: 18px; font-size: 17px; }
+        @media (max-width: 600px) { .calc-row { grid-template-columns: 1fr; } .calc-details { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header class="header" id="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">МК</div>
+                <div>
+                    <div class="logo-text">МАКЕЕВКОКС</div>
+                    <div class="logo-sub">коксохимическое производство</div>
+                </div>
+            </a>
+            <nav class="nav" id="nav">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="about.html" class="nav-link">О заводе</a>
+                <a href="products.html" class="nav-link">Продукция</a>
+                <a href="vacancies.html" class="nav-link">Вакансии</a>
+                <a href="certificates.html" class="nav-link">Сертификаты</a>
+                <a href="calculator.html" class="nav-link active">Калькулятор</a>
+                <a href="order.html" class="nav-link">Заявка</a>
+                <a href="contacts.html" class="nav-link">Контакты</a>
+            </nav>
+            <div class="header-actions">
+                <button class="menu-toggle" id="menuToggle" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="calc-section">
+        <div class="container">
+            <div class="calc-container">
+                <div class="calc-card">
+                    <h1 class="calc-title">Калькулятор стоимости</h1>
+                    <p class="calc-subtitle">Рассчитайте ориентировочную стоимость кокса</p>
+                    
+                    <div class="calc-form">
+                        <div class="calc-row">
+                            <div>
+                                <label class="calc-label">Тип продукции</label>
+                                <select class="calc-select" id="calc-product">
+                                    <option value="metallurgical">Кокс металлургический</option>
+                                    <option value="foundry">Кокс литейный</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="calc-label">Объём (тонн)</label>
+                                <input type="number" class="calc-input" id="calc-volume" value="100" min="1" max="10000">
+                            </div>
+                        </div>
+                        
+                        <div class="calc-row">
+                            <div>
+                                <label class="calc-label">Фракция</label>
+                                <select class="calc-select" id="calc-fraction">
+                                    <option value="30-80">30-80 мм (стандарт)</option>
+                                    <option value="25-60">25-60 мм (мелкая)</option>
+                                    <option value="40-100">40-100 мм (крупная)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="calc-label">Доставка</label>
+                                <select class="calc-select" id="calc-delivery">
+                                    <option value="0">Самовывоз (EXW)</option>
+                                    <option value="1500">Доставка (1500 ₽/тонна)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary calc-btn" onclick="calculate()">Рассчитать стоимость</button>
+                    </div>
+
+                    <div class="calc-result" id="calc-result" style="display: none;">
+                        <div class="calc-result-title">Ориентировочная стоимость</div>
+                        <div class="calc-result-value" id="total-price">0 ₽</div>
+                        <div class="calc-result-note">*точная цена зависит от условий поставки</div>
+                        <div class="calc-details">
+                            <div class="calc-detail-item">
+                                <div class="calc-detail-value" id="price-per-ton">0 ₽</div>
+                                <div class="calc-detail-label">за тонну</div>
+                            </div>
+                            <div class="calc-detail-item">
+                                <div class="calc-detail-value" id="total-weight">0 т</div>
+                                <div class="calc-detail-label">общий вес</div>
+                            </div>
+                            <div class="calc-detail-item">
+                                <div class="calc-detail-value" id="delivery-cost">0 ₽</div>
+                                <div class="calc-detail-label">доставка</div>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" style="margin-top: 20px; width: 100%;" onclick="goToOrder()">Оформить заявку</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon">МК</div>
+                        <div>
+                            <div class="logo-text">МАКЕЕВКОКС</div>
+                        </div>
+                    </a>
+                    <p>Одно из самых эффективных коксохимических предприятий Донбасса. Часть Южного горно-металлургического комплекса.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link">tg</a>
+                        <a href="#" class="social-link">vk</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Навигация</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">О заводе</a></li>
+                        <li><a href="products.html">Продукция</a></li>
+                        <li><a href="history.html">История</a></li>
+                        <li><a href="vacancies.html">Вакансии</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Информация</h4>
+                    <ul class="footer-links">
+                        <li><a href="calculator.html">Калькулятор</a></li>
+                        <li><a href="certificates.html">Сертификаты</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Контакты</h4>
+                    <ul class="footer-links">
+                        <li>ДНР, г. Макеевка</li>
+                        <li>+7 (949) 123-45-67</li>
+                        <li>makeevkoks@ygmk.ru</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 ООО «Макеевкокс». Часть ООО «Южный горно-металлургический комплекс»</p>
+                <p>Все права защищены</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        const PRICES = {
+            metallurgical: { base: 28000, name: 'Кокс металлургический' },
+            foundry: { base: 32000, name: 'Кокс литейный' }
+        };
+
+        const FRACTION_MULT = { '30-80': 1, '25-60': 0.95, '40-100': 1.1 };
+
+        function calculate() {
+            const product = document.getElementById('calc-product').value;
+            const volume = parseInt(document.getElementById('calc-volume').value) || 0;
+            const fraction = document.getElementById('calc-fraction').value;
+            const delivery = parseInt(document.getElementById('calc-delivery').value);
+
+            if (volume < 1) { alert('Укажите объём'); return; }
+
+            const pricePerTon = PRICES[product].base * FRACTION_MULT[fraction];
+            const deliveryCost = delivery * volume;
+            const total = (pricePerTon * volume) + deliveryCost;
+
+            document.getElementById('price-per-ton').textContent = formatPrice(pricePerTon);
+            document.getElementById('total-weight').textContent = volume + ' т';
+            document.getElementById('delivery-cost').textContent = formatPrice(deliveryCost);
+            document.getElementById('total-price').textContent = formatPrice(total);
+
+            localStorage.setItem('calc_result', JSON.stringify({
+                product: PRICES[product].name,
+                volume,
+                pricePerTon,
+                delivery: delivery > 0,
+                total
+            }));
+
+            document.getElementById('calc-result').style.display = 'block';
+        }
+
+        function formatPrice(p) {
+            return p.toLocaleString('ru-RU') + ' ₽';
+        }
+
+        function goToOrder() {
+            const calcData = JSON.parse(localStorage.getItem('calc_result') || '{}');
+            window.location.href = 'order.html';
+        }
+    </script>
+</body>
+</html>

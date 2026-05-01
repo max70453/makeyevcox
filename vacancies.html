@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вакансии — Макеевкокс</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header class="header" id="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">МК</div>
+                <div>
+                    <div class="logo-text">МАКЕЕВКОКС</div>
+                    <div class="logo-sub">коксохимическое производство</div>
+                </div>
+            </a>
+            <nav class="nav" id="nav">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="about.html" class="nav-link">О заводе</a>
+                <a href="products.html" class="nav-link">Продукция</a>
+                <a href="vacancies.html" class="nav-link active">Вакансии</a>
+                <a href="certificates.html" class="nav-link">Сертификаты</a>
+                <a href="calculator.html" class="nav-link">Калькулятор</a>
+                <a href="order.html" class="nav-link">Заявка</a>
+                <a href="contacts.html" class="nav-link">Контакты</a>
+            </nav>
+            <div class="header-actions">
+                <button class="menu-toggle" id="menuToggle" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Вакансии</h1>
+            <p>Присоединяйтесь к команде профессионалов</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Открытые позиции</h2>
+                <p class="section-subtitle">Мы всегда рады принять квалифицированных специалистов</p>
+            </div>
+            <div class="vacancies-grid" id="vacancies-grid"></div>
+        </div>
+    </section>
+
+    <section class="section" style="background: var(--bg);">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Преимущества работы</h2>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;">
+                <div style="text-align: center; padding: 30px;">
+                    <div style="font-size: 40px; margin-bottom: 16px;">💰</div>
+                    <h4 style="font-size: 16px; color: var(--primary); margin-bottom: 8px;">Конкурентная зарплата</h4>
+                    <p style="font-size: 14px; color: var(--text-light);">Стабильный доход и премии</p>
+                </div>
+                <div style="text-align: center; padding: 30px;">
+                    <div style="font-size: 40px; margin-bottom: 16px;">🏥</div>
+                    <h4 style="font-size: 16px; color: var(--primary); margin-bottom: 8px;">Социальный пакет</h4>
+                    <p style="font-size: 14px; color: var(--text-light);">Медицинское страхование</p>
+                </div>
+                <div style="text-align: center; padding: 30px;">
+                    <div style="font-size: 40px; margin-bottom: 16px;">🎓</div>
+                    <h4 style="font-size: 16px; color: var(--primary); margin-bottom: 8px;">Обучение</h4>
+                    <p style="font-size: 14px; color: var(--text-light);">Профессиональное развитие</p>
+                </div>
+                <div style="text-align: center; padding: 30px;">
+                    <div style="font-size: 40px; margin-bottom: 16px;">🏠</div>
+                    <h4 style="font-size: 16px; color: var(--primary); margin-bottom: 8px;">Комфортные условия</h4>
+                    <p style="font-size: 14px; color: var(--text-light);">Современные рабочие места</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Отправить резюме</h2>
+            </div>
+            <div style="max-width: 600px; margin: 0 auto;">
+                <form id="vacancy-form" style="display: grid; gap: 20px;">
+                    <input type="text" placeholder="Ваше имя" required style="padding: 16px 20px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 15px; font-family: inherit; background: var(--bg-card);">
+                    <input type="tel" placeholder="Телефон" required style="padding: 16px 20px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 15px; font-family: inherit; background: var(--bg-card);">
+                    <input type="email" placeholder="Email" required style="padding: 16px 20px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 15px; font-family: inherit; background: var(--bg-card);">
+                    <textarea placeholder="Кратко о себе" rows="4" style="padding: 16px 20px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 15px; font-family: inherit; background: var(--bg-card); resize: vertical;"></textarea>
+                    <button type="submit" class="btn btn-primary" style="justify-content: center;">Отправить резюме</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon">МК</div>
+                        <div>
+                            <div class="logo-text">МАКЕЕВКОКС</div>
+                        </div>
+                    </a>
+                    <p>Одно из самых эффективных коксохимических предприятий Донбасса. Часть Южного горно-металлургического комплекса.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link">tg</a>
+                        <a href="#" class="social-link">vk</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Навигация</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">О заводе</a></li>
+                        <li><a href="products.html">Продукция</a></li>
+                        <li><a href="history.html">История</a></li>
+                        <li><a href="vacancies.html">Вакансии</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Информация</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Закупки</a></li>
+                        <li><a href="#">Пресс-центр</a></li>
+                        <li><a href="#">Учебные центры</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Контакты</h4>
+                    <ul class="footer-links">
+                        <li>ДНР, г. Макеевка</li>
+                        <li>+7 (949) 123-45-67</li>
+                        <li>makeevkoks@ygmk.ru</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 ООО «Макеевкокс». Часть ООО «Южный горно-металлургический комплекс»</p>
+                <p>Все права защищены</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

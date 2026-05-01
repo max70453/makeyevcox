@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты — Макеевкокс</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header class="header" id="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">МК</div>
+                <div>
+                    <div class="logo-text">МАКЕЕВКОКС</div>
+                    <div class="logo-sub">коксохимическое производство</div>
+                </div>
+            </a>
+            <nav class="nav" id="nav">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="about.html" class="nav-link">О заводе</a>
+                <a href="products.html" class="nav-link">Продукция</a>
+                <a href="vacancies.html" class="nav-link">Вакансии</a>
+                <a href="certificates.html" class="nav-link">Сертификаты</a>
+                <a href="calculator.html" class="nav-link">Калькулятор</a>
+                <a href="order.html" class="nav-link">Заявка</a>
+                <a href="contacts.html" class="nav-link active">Контакты</a>
+            </nav>
+            <div class="header-actions">
+                <button class="menu-toggle" id="menuToggle" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Контакты</h1>
+            <p>Свяжитесь с нами для получения информации о продукции</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="contacts-grid" id="contacts-grid"></div>
+        </div>
+    </section>
+
+    <section class="section" style="background: var(--bg);">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Обратная связь</h2>
+                <p class="section-subtitle">Отправьте нам сообщение, и мы свяжемся с вами</p>
+            </div>
+            <div style="max-width: 600px; margin: 0 auto;">
+                <form id="contact-form" style="display: grid; gap: 20px;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <input type="text" placeholder="Ваше имя" required style="padding: 16px 20px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 15px; font-family: inherit; background: var(--bg-card);">
+                        <input type="email" placeholder="Email" required style="padding: 16px 20px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 15px; font-family: inherit; background: var(--bg-card);">
+                    </div>
+                    <input type="tel" placeholder="Телефон" style="padding: 16px 20px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 15px; font-family: inherit; background: var(--bg-card);">
+                    <textarea placeholder="Сообщение" rows="5" required style="padding: 16px 20px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 15px; font-family: inherit; background: var(--bg-card); resize: vertical;"></textarea>
+                    <button type="submit" class="btn btn-primary" style="justify-content: center;">Отправить сообщение</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Юридическая информация</h2>
+            </div>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div style="background: var(--bg-card); padding: 30px; border-radius: var(--radius); box-shadow: var(--shadow);">
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+                        <div>
+                            <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 4px;">Полное наименование</p>
+                            <p style="font-weight: 600; color: var(--primary);">ООО «Макеевкокс»</p>
+                        </div>
+                        <div>
+                            <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 4px;">ИНН</p>
+                            <p style="font-weight: 600; color: var(--primary);">1234567890</p>
+                        </div>
+                        <div>
+                            <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 4px;">КПП</p>
+                            <p style="font-weight: 600; color: var(--primary);">123456789</p>
+                        </div>
+                        <div>
+                            <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 4px;">ОГРН</p>
+                            <p style="font-weight: 600; color: var(--primary);">1234567890123</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon">МК</div>
+                        <div>
+                            <div class="logo-text">МАКЕЕВКОКС</div>
+                        </div>
+                    </a>
+                    <p>Одно из самых эффективных коксохимических предприятий Донбасса. Часть Южного горно-металлургического комплекса.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link">tg</a>
+                        <a href="#" class="social-link">vk</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Навигация</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">О заводе</a></li>
+                        <li><a href="products.html">Продукция</a></li>
+                        <li><a href="history.html">История</a></li>
+                        <li><a href="vacancies.html">Вакансии</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Информация</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Закупки</a></li>
+                        <li><a href="#">Пресс-центр</a></li>
+                        <li><a href="#">Учебные центры</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Контакты</h4>
+                    <ul class="footer-links">
+                        <li>ДНР, г. Макеевка</li>
+                        <li>+7 (949) 123-45-67</li>
+                        <li>makeevkoks@ygmk.ru</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 ООО «Макеевкокс». Часть ООО «Южный горно-металлургический комплекс»</p>
+                <p>Все права защищены</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
