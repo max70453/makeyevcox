@@ -15,12 +15,12 @@ const COMPANY_DATA = {
         { year: "2021", title: "Новое развитие", desc: "Увеличение объёмов производства" }
     ],
     products: [
-        { name: "Кокс металлургический", img: "/images/product1.jpg", desc: "Основной продукт предприятия, используемый в металлургии", specs: ["Фракция 30-80мм", "Влажность 5-6%", "Зольность 12-13%"] },
-        { name: "Кокс литейный", img: "/images/product2.jpg", desc: "Высококачественный кокс для литейного производства", specs: ["Фракция 25-60мм", "Низкая зольность", "Высокая прочность"] },
-        { name: "Смола каменноугольная", img: "/images/product3.jpg", desc: "Химическое сырьё для различных отраслей", specs: ["Смолянистость 18-22%", "Влага до 2%", "Фенолы 3-5%"] },
-        { name: "Аммиак", img: "/images/product4.jpg", desc: "Производство удобрений и химических продуктов", specs: ["Концентрация 98%", "Жидкий аммиак", "Сельхозхимия"] },
-        { name: "Бензол", img: "/images/product5.jpg", desc: "Сырьё для нефтехимии", specs: ["Чистота 99%", "Сырой бензол", "Химическая промышленность"] },
-        { name: "Коксовый орех", img: "/images/product6.jpg", desc: "Фракция 10-25мм для литейной промышленности", specs: ["Мелкая фракция", "Высокая теплота", "Литейное производство"] }
+        { name: "Кокс металлургический", img: "images/product1.jpg", desc: "Основной продукт предприятия, используемый в металлургии", specs: ["Фракция 30-80мм", "Влажность 5-6%", "Зольность 12-13%"] },
+        { name: "Кокс литейный", img: "images/product2.jpg", desc: "Высококачественный кокс для литейного производства", specs: ["Фракция 25-60мм", "Низкая зольность", "Высокая прочность"] },
+        { name: "Смола каменноугольная", img: "images/product3.jpg", desc: "Химическое сырьё для различных отраслей", specs: ["Смолянистость 18-22%", "Влага до 2%", "Фенолы 3-5%"] },
+        { name: "Аммиак", img: "images/product4.jpg", desc: "Производство удобрений и химических продуктов", specs: ["Концентрация 98%", "Жидкий аммиак", "Сельхозхимия"] },
+        { name: "Бензол", img: "images/product5.jpg", desc: "Сырьё для нефтехимии", specs: ["Чистота 99%", "Сырой бензол", "Химическая промышленность"] },
+        { name: "Коксовый орех", img: "images/product6.jpg", desc: "Фракция 10-25мм для литейной промышленности", specs: ["Мелкая фракция", "Высокая теплота", "Литейное производство"] }
     ],
     specs: [
         { param: "Влажность", value: "5-6%", norm: "ГОСТ 54247-2010" },
@@ -30,10 +30,10 @@ const COMPANY_DATA = {
         { param: "Фракция", value: "30-80 мм", norm: "ТУ 14-11-247-98" }
     ],
     shops: [
-        { name: "Коксовый цех", img: "/images/item-img1.jpg", desc: "Основное производство кокса. Обслуживание коксовых батарей и печей.", image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&q=80" },
-        { name: "Цех улавливания", img: "/images/item-img2.jpg", desc: "Переработка побочных продуктов коксования. Производство химической продукции.", image: "https://images.unsplash.com/photo-1535189041504-fe9798a0c4b6?w=400&q=80" },
-        { name: "Ремонтно-механический цех", img: "/images/item-img3.jpg", desc: "Обслуживание и ремонт производственного оборудования.", image: "https://images.unsplash.com/photo-1565610222536-ef125c59da2e?w=400&q=80" },
-        { name: "Энергоцех", img: "/images/item-img4.jpg", desc: "Обеспечение производства электроэнергией и теплом.", image: "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=400&q=80" }
+        { name: "Коксовый цех", img: "images/item-img1.jpg", desc: "Основное производство кокса. Обслуживание коксовых батарей и печей.", image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&q=80" },
+        { name: "Цех улавливания", img: "images/item-img2.jpg", desc: "Переработка побочных продуктов коксования. Производство химической продукции.", image: "https://images.unsplash.com/photo-1535189041504-fe9798a0c4b6?w=400&q=80" },
+        { name: "Ремонтно-механический цех", img: "images/item-img3.jpg", desc: "Обслуживание и ремонт производственного оборудования.", image: "https://images.unsplash.com/photo-1565610222536-ef125c59da2e?w=400&q=80" },
+        { name: "Энергоцех", img: "images/item-img4.jpg", desc: "Обеспечение производства электроэнергией и теплом.", image: "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=400&q=80" }
     ],
     enterprises: [
         { name: "Алчевский металлургический комбинат", desc: "Крупнейшее предприятие чёрной металлургии Донбасса", icon: "fa-solid fa-city" },
@@ -157,7 +157,7 @@ function renderProducts() {
         productsGrid.innerHTML = displayProducts.map((product, i) => `
             <div class="product-card">
                 <div class="product-image">
-                    <img src="${product.img || '/images/about.jpg'}" alt="${product.name}" style="width:100%;height:100%;object-fit:cover;">
+                    <img src="${product.img || 'images/about.jpg'}" alt="${product.name}" style="width:100%;height:100%;object-fit:cover;">
                 </div>
                 <div class="product-content">
                     <h3>${product.name}</h3>
